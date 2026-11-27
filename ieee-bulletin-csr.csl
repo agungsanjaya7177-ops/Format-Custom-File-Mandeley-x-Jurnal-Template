@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="never" default-locale="en-US">
+  <info>
+    <title>IEEE - Bulletin CSR (kustom)</title>
+    <title-short>IEEE Bulletin CSR</title-short>
+    <id>http://www.zotero.org/styles/ieee-bulletin-csr-kustom</id>
+    <category citation-format="numeric"/>
+    <category field="engineering"/>
+    <summary>Gaya IEEE yang disesuaikan dengan contoh daftar pustaka template Bulletin CSR 2026: koma di luar tanda kutip, DOI berbentuk https://doi.org/..., halaman memakai tanda hubung, bulan disingkat.</summary>
+    <updated>2026-11-27T00:00:00+00:00</updated>
+  </info>
+  <locale xml:lang="en">
+    <style-options punctuation-in-quote="false"/>
+    <terms>
+      <term name="page-range-delimiter">-</term>
+      <term name="page" form="short">
+        <single>p.</single>
+        <multiple>pp.</multiple>
+      </term>
+      <term name="volume" form="short">
+        <single>vol.</single>
+        <multiple>vols.</multiple>
+      </term>
+      <term name="issue" form="short">
+        <single>no.</single>
+        <multiple>nos.</multiple>
+      </term>
+      <term name="edition" form="short">ed.</term>
+      <term name="month-01" form="short">Jan.</term>
+      <term name="month-02" form="short">Feb.</term>
+      <term name="month-03" form="short">Mar.</term>
+      <term name="month-04" form="short">Apr.</term>
+      <term name="month-05" form="short">May</term>
+      <term name="month-06" form="short">Jun.</term>
+      <term name="month-07" form="short">Jul.</term>
+      <term name="month-08" form="short">Aug.</term>
+      <term name="month-09" form="short">Sep.</term>
+      <term name="month-10" form="short">Oct.</term>
+      <term name="month-11" form="short">Nov.</term>
+      <term name="month-12" form="short">Dec.</term>
+    </terms>
+  </locale>
+
+  <!-- Penulis: inisial di depan, "and" sebelum penulis terakhir, "et al." jika lebih dari 6 penulis -->
+  <macro name="author">
+    <names variable="author">
+      <name and="text" initialize-with=". " delimiter=", " et-al-min="7" et-al-use-first="1"/>
+      <et-al font-style="italic"/>
+    </names>
+  </macro>
+
+  <!-- Bulan singkat + tahun, contoh: Jan. 2023 -->
+  <macro name="issued-my">
+    <date variable="issued">
+      <date-part name="month" form="short" suffix=" "/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <!-- DOI selalu ditulis sebagai https://doi.org/... (isi kolom DOI hanya dengan angka DOI) -->
+  <macro name="doi-url">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </if>
+      <else-if variable="URL">
+        <text variable="URL"/>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- vol., no., pp., Art. no. -->
+  <macro name="locators">
+    <group delimiter=", ">
+      <group delimiter=" ">
+        <text term="volume" form="short"/>
+        <text variable="volume"/>
+      </group>
+      <group delimiter=" ">
+        <text term="issue" form="short"/>
+        <text variable="issue"/>
+      </group>
+      <group delimiter=" ">
+        <label variable="page" form="short"/>
+        <text variable="page"/>
+      </group>
+      <group delimiter=" ">
+        <text value="Art. no."/>
+        <text variable="number"/>
+      </group>
+    </group>
+  </macro>
+
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition" form="short"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- Artikel jurnal (dan jenis lain sebagai cadangan) -->
+  <macro name="article">
+    <group delimiter=" ">
+      <group delimiter=", " suffix=".">
+        <text macro="author"/>
+        <text variable="title" quotes="true"/>
+        <text variable="container-title" form="short" font-style="italic"/>
+        <text macro="locators"/>
+        <text macro="issued-my"/>
+      </group>
+      <text macro="doi-url"/>
+    </group>
+  </macro>
+
+  <!-- Prosiding -->
+  <macro name="conference">
+    <group delimiter=" ">
+      <group delimiter=", " suffix=".">
+        <text macro="author"/>
+        <text variable="title" quotes="true"/>
+        <group delimiter=" ">
+          <text term="in"/>
+          <text variable="container-title" font-style="italic"/>
+        </group>
+        <text macro="issued-my"/>
+        <group delimiter=" ">
+          <label variable="page" form="short"/>
+          <text variable="page"/>
+        </group>
+      </group>
+      <text macro="doi-url"/>
+    </group>
+  </macro>
+
+  <!-- Buku: Penulis, Judul, edisi. Kota: Penerbit, tahun. [Online]. Available: URL -->
+  <macro name="book">
+    <group delimiter=" ">
+      <group delimiter=". " suffix=".">
+        <group delimiter=", ">
+          <text macro="author"/>
+          <text variable="title" font-style="italic"/>
+          <text macro="edition"/>
+        </group>
+        <group delimiter=", ">
+          <group delimiter=": ">
+            <text variable="publisher-place"/>
+            <text variable="publisher"/>
+          </group>
+          <date variable="issued">
+            <date-part name="year"/>
+          </date>
+        </group>
+      </group>
+      <choose>
+        <if variable="URL">
+          <group delimiter=" ">
+            <text value="[Online]. Available:"/>
+            <text variable="URL"/>
+          </group>
+        </if>
+      </choose>
+    </group>
+  </macro>
+
+  <!-- Situs web: Penulis, "Judul", tahun. [Online]. Available: URL (accessed Mon. DD, YYYY). -->
+  <macro name="web">
+    <group delimiter=" ">
+      <group delimiter=", " suffix=".">
+        <text macro="author"/>
+        <text variable="title" quotes="true"/>
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </group>
+      <text value="[Online]. Available:"/>
+      <text variable="URL"/>
+      <date variable="accessed" prefix="(accessed " suffix=").">
+        <date-part name="month" form="short" suffix=" "/>
+        <date-part name="day" suffix=", "/>
+        <date-part name="year"/>
+      </date>
+    </group>
+  </macro>
+
+  <!-- Skripsi/tesis/disertasi -->
+  <macro name="thesis">
+    <group delimiter=", " suffix=".">
+      <text macro="author"/>
+      <text variable="title" quotes="true"/>
+      <text variable="genre"/>
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+      <date variable="issued">
+        <date-part name="year"/>
+      </date>
+    </group>
+  </macro>
+
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout delimiter=", ">
+      <text variable="citation-number" prefix="[" suffix="]"/>
+    </layout>
+  </citation>
+
+  <bibliography entry-spacing="0" second-field-align="flush">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <choose>
+        <if type="article-journal article-magazine article-newspaper">
+          <text macro="article"/>
+        </if>
+        <else-if type="paper-conference">
+          <text macro="conference"/>
+        </else-if>
+        <else-if type="book">
+          <text macro="book"/>
+        </else-if>
+        <else-if type="webpage post-weblog">
+          <text macro="web"/>
+        </else-if>
+        <else-if type="thesis">
+          <text macro="thesis"/>
+        </else-if>
+        <else>
+          <text macro="article"/>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
